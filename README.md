@@ -11,8 +11,9 @@ The ZIP includes the English README and [illustrated RC3 technical guide](CMB_CL
 ## Changes in v1.0.0 RC3
 
 - **Wet turbulence boundary.** After a wet turbulent sample (precipitation above zero and turbulence at least 0.35), the plugin checks neighbouring positions in **1 NM steps at the same altitude**. Wet turbulent neighbours can extend the search. Dry or calmer samples constrain the magenta area on the cockpit radar and in the plugin window.
+- **Which samples can join.** Both observations must lie inside the sampled radar beam at their respective positions. Each neighbouring pair may differ in altitude by up to **2,000 ft (609.6 m), inclusive**. Contour probes are spaced **1 NM horizontally**. Coarse observations can still join across **up to 5 NM horizontally** when they meet the same beam and altitude criteria.
 - **Progressive updates.** Boundary checks and discovery share at most one turbulence weather query per 0.40 seconds across both sides. The contour develops over successive samples and sweeps. One nautical mile is the probe spacing, and coverage depends on the available observations.
-- **Cockpit check.** Select WX+TURB or TURB, use a display range of 40 NM or less for a closer view, then compare the cockpit return with the same screen in the plugin window. In `Output/CMB_CL650_WXR.log`, `TURB_SITE source=contour` identifies a 1 NM neighbour and `source=discovery` identifies a search sample.
+- **Cockpit check.** In AUTO, the MFD retains echoes from both swept passes while the X-Plane turbulence plan and reference profile show the selected side’s current pass. For a direct comparison, use MAN and WX+TURB with the same tilt and range, and wait for the antenna to revisit a precipitation echo within 40 NM. In `Output/CMB_CL650_WXR.log`, `TURB_SITE source=contour` identifies a 1 NM neighbour and `source=discovery` identifies a search sample. The session header identifies this RC3 revision with `neighbour_limit_ft=2000`.
 
 ## Changes in v1.0.0 RC2
 
