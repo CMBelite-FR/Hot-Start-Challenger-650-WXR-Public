@@ -2,7 +2,7 @@
 
 Weather radar and lightning plugin for the **Hot Start Challenger 650** in **X-Plane 12**.
 
-**Version:** v1.0.0 RC4 (release candidate) · **Platforms:** Windows and Linux x86-64
+**Version:** v1.0.0 RC4 ([release candidate](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/releases)) · **Platforms:** Windows and Linux x86-64
 
 ![Cockpit radar at 100 NM over south Florida](images/cover-radar-south-florida.png)
 
