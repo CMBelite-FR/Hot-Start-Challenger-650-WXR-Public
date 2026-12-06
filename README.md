@@ -1,14 +1,19 @@
 # Hot Start Challenger 650 Weather Radar
 
-Release candidate **v1.0.0 RC1** for the Hot Start Challenger 650 in X-Plane 12 on Windows or Linux (x86-64).
+Release candidate **v1.0.0 RC2** for the Hot Start Challenger 650 in X-Plane 12 on Windows or Linux (x86-64).
 
-[Download the installable v1.0.0 RC1 ZIP](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.0.0_RC1/CMB_CL650_WXR_v1.0.0_RC1.zip)
+[Download the installable v1.0.0 RC2 ZIP](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.0.0_RC2/CMB_CL650_WXR_v1.0.0_RC2.zip)
 
 Close X-Plane and extract the `CMB_CL650_WXR` folder into `X-Plane 12/Resources/plugins/`. If you already have this plugin installed, move the older copy out of that folder first.
 
-The ZIP includes the English README and illustrated technical guide. Linux requires glibc 2.38 or newer and libstdc++ with GLIBCXX_3.4.26.
+The ZIP includes the English README and [illustrated RC2 technical guide](CMB_CL650_WXR_v1.0.0_RC2_Technical_Guide.pdf). Linux requires glibc 2.38 or newer and libstdc++ with GLIBCXX_3.4.26.
 
-## Changes since v0.9.0
+## Changes in v1.0.0 RC2
+
+- **MFD2 WX/LX colour.** The selected WX and LX labels on MFD2 use MFD1’s native cyan as their colour reference. Check the two legends with the display brightness matched.
+- **RDR MENU timeout.** Each PFD closes its radar menu after 20 seconds of inactivity. Navigating or selecting a menu item on that side restarts its timer. Pressing RDR MENU again closes it immediately. Closing the menu leaves the current radar settings and sweep in effect.
+
+## Changes introduced in v1.0.0 RC1 (since v0.9.0)
 
 - **Wet turbulence zones.** In the plugin window, observations with precipitation above zero and turbulence of at least 0.35 appear in solid magenta. The window and cockpit join neighbouring observations up to **5 NM apart horizontally** and **450 m apart vertically**, including both limits. Three mutually close observations fill the triangle between them. Larger groups connect neighbour by neighbour, so a zone can span more than 5 NM end to end.
 - **Cockpit returns.** In v0.9.0, WX+TURB could show magenta only over red echoes. RC1 can overlay wet turbulence on **green, yellow or red** precipitation echoes acquired by the sweep, within **40 NM**.
