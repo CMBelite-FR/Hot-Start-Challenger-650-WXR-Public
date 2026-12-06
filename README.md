@@ -1,12 +1,17 @@
 # Hot Start Challenger 650 Weather Radar
 
-Release candidate **v1.0.0 RC3** for the Hot Start Challenger 650 in X-Plane 12 on Windows or Linux (x86-64).
+Release candidate **v1.0.0 RC4** for the Hot Start Challenger 650 in X-Plane 12 on Windows or Linux (x86-64).
 
-[Download the installable v1.0.0 RC3 ZIP](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.0.0_RC3/CMB_CL650_WXR_v1.0.0_RC3.zip)
+[Download the installable v1.0.0 RC4 ZIP](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.0.0_RC4/CMB_CL650_WXR_v1.0.0_RC4.zip)
 
 Close X-Plane and extract the `CMB_CL650_WXR` folder into `X-Plane 12/Resources/plugins/`. If you already have this plugin installed, move the older copy out of that folder first.
 
-The ZIP includes the English README and [illustrated RC3 technical guide](CMB_CL650_WXR_v1.0.0_RC3_Technical_Guide.pdf). Linux requires glibc 2.38 or newer and libstdc++ with GLIBCXX_3.4.26.
+The ZIP includes the English README and [illustrated RC4 technical guide](CMB_CL650_WXR_v1.0.0_RC4_Technical_Guide.pdf). Linux requires glibc 2.38 or newer and libstdc++ with GLIBCXX_3.4.26.
+
+## Changes in v1.0.0 RC4
+
+- **PFD ROSE range.** When ROSE shows only its half-range ring, the overlay uses that reading to recover the full PFD scale. A ring marked 12.5 NM corresponds to a 25 NM display range. Set the MFD to a different range, zoom the PFD in and out, then switch between ROSE and PPOS to check that each display follows its own range.
+- **MFD CHART.** Press CHART on either CCP to hide that MFD’s radar overlay, including returns, sweep, lightning and radar labels. The chart and aircraft symbol stay visible. Return to the navigation map with WX still selected to see the overlay again. Repeat on the other MFD to check each side independently.
 
 ## Changes in v1.0.0 RC3
 
