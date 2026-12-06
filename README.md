@@ -1,33 +1,226 @@
-# Hot Start Challenger 650 Weather Radar
+# CMB CL650 WXR
 
-Release candidate **v1.0.0 RC4** for the Hot Start Challenger 650 in X-Plane 12 on Windows or Linux (x86-64).
+Weather radar and lightning plugin for the **Hot Start Challenger 650** in **X-Plane 12**.
 
-[Download the installable v1.0.0 RC4 ZIP](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.0.0_RC4/CMB_CL650_WXR_v1.0.0_RC4.zip)
+**Version:** v1.0.0 RC4 (release candidate) · **Platforms:** Windows and Linux x86-64
 
-Close X-Plane and extract the `CMB_CL650_WXR` folder into `X-Plane 12/Resources/plugins/`. If you already have this plugin installed, move the older copy out of that folder first.
+![Cockpit radar at 100 NM over south Florida](images/cover-radar-south-florida.png)
 
-The ZIP includes the English README and [illustrated RC4 technical guide](CMB_CL650_WXR_v1.0.0_RC4_Technical_Guide.pdf). Linux requires glibc 2.38 or newer and libstdc++ with GLIBCXX_3.4.26.
+*At 100 NM over south Florida: green, yellow and red mark precipitation returns. Magenta inside the nearest red echo marks simulated wet turbulence.*
 
-## Changes in v1.0.0 RC4
+📄 **Full documentation:** [Technical Guide (PDF, 14 pages)](docs/CMB_CL650_WXR_v1.0.0_RC4_Technical_Guide.pdf)
 
-- **PFD ROSE range.** When ROSE shows only its half-range ring, the overlay uses that reading to recover the full PFD scale. A ring marked 12.5 NM corresponds to a 25 NM display range. Set the MFD to a different range, zoom the PFD in and out, then switch between ROSE and PPOS to check that each display follows its own range.
-- **MFD CHART.** Press CHART on either CCP to hide that MFD’s radar overlay, including returns, sweep, lightning and radar labels. The chart and aircraft symbol stay visible. Return to the navigation map with WX still selected to see the overlay again. Repeat on the other MFD to check each side independently.
+---
 
-## Changes in v1.0.0 RC3
+## Contents
 
-- **Wet turbulence boundary.** After a wet turbulent sample (precipitation above zero and turbulence at least 0.35), the plugin checks neighbouring positions in **1 NM steps at the same altitude**. Wet turbulent neighbours can extend the search. Dry or calmer samples constrain the magenta area on the cockpit radar and in the plugin window.
-- **Which samples can join.** Both observations must lie inside the sampled radar beam at their respective positions. Each neighbouring pair may differ in altitude by up to **2,000 ft (609.6 m), inclusive**. Contour probes are spaced **1 NM horizontally**. Coarse observations can still join across **up to 5 NM horizontally** when they meet the same beam and altitude criteria.
-- **Progressive updates.** Boundary checks and discovery share at most one turbulence weather query per 0.40 seconds across both sides. The contour develops over successive samples and sweeps. One nautical mile is the probe spacing, and coverage depends on the available observations.
-- **Cockpit check.** In AUTO, the MFD retains echoes from both swept passes while the X-Plane turbulence plan and reference profile show the selected side’s current pass. For a direct comparison, use MAN and WX+TURB with the same tilt and range, and wait for the antenna to revisit a precipitation echo within 40 NM. In `Output/CMB_CL650_WXR.log`, `TURB_SITE source=contour` identifies a 1 NM neighbour and `source=discovery` identifies a search sample. The session header identifies this RC3 revision with `neighbour_limit_ft=2000`.
+- [Features](#features)
+- [Installation](#installation)
+- [Quick start in the cockpit](#quick-start-in-the-cockpit)
+- [Antenna sweep and tilt](#antenna-sweep-and-tilt)
+- [How returns are modelled](#how-returns-are-modelled)
+- [Diagnostic window](#diagnostic-window)
+- [Wet turbulence and PAC](#wet-turbulence-and-pac)
+- [Lightning](#lightning)
+- [Testing and bug reports](#testing-and-bug-reports)
+- [Release notes](#release-notes)
+- [Scope and limitations](#scope-and-limitations)
+- [References](#references)
 
-## Changes in v1.0.0 RC2
+---
 
-- **MFD2 WX/LX colour.** The selected WX and LX labels on MFD2 use MFD1’s native cyan as their colour reference. Check the two legends with the display brightness matched.
-- **RDR MENU timeout.** Each PFD closes its radar menu after 20 seconds of inactivity. Navigating or selecting a menu item on that side restarts its timer. Pressing RDR MENU again closes it immediately. Closing the menu leaves the current radar settings and sweep in effect.
+## Features
 
-## Changes introduced in v1.0.0 RC1 (since v0.9.0)
+- Radar overlay on both PFD lower maps and both MFDs, each with its own overlay and range
+- Products: **WX**, **WX+TURB**, **TURB**, plus a **TEST** pattern
+- **AUTO** (two-beam) and **MANUAL** tilt control, with left/right coupling
+- Rain attenuation with path compensation and a **PAC alert arc**
+- **WX+LX** lightning overlay modelled on the optional Stormscope, 360° out to 200 NM
+- Plugin window with plan view, vertical profile and lightning map for diagnostics
+- Cockpit selections keep working with the plugin window closed
 
-- **Wet turbulence zones.** In the plugin window, observations with precipitation above zero and turbulence of at least 0.35 appear in solid magenta. RC1 introduced a rule to join neighbouring observations up to **5 NM apart horizontally** and **450 m apart vertically**, including both limits. Three mutually close observations fill the triangle between them. Larger groups connect neighbour by neighbour, so a zone can span more than 5 NM end to end.
-- **Cockpit returns.** In v0.9.0, WX+TURB could show magenta only over red echoes. RC1 can overlay wet turbulence on **green, yellow or red** precipitation echoes acquired by the sweep, within **40 NM**.
-- **PAC diagnostics.** In `Output/CMB_CL650_WXR.log`, `RADAR_STATUS` reports PAC as off, enabled or alert for each display, together with the reason and the number of visible arc pixels. This distinguishes an enabled PAC with no arc from an active attenuation alert.
-- **Turbulence diagnostics.** `XP_TURB` now records every valid section probe, up from one in four. The new `TURB_SITE` entries record cockpit probe position, altitude, precipitation, turbulence intensity, wet/dry/invalid classification and threshold result. `RADAR_STATUS` also reports the number of magenta pixels in the visible frame.
+## Installation
+
+1. Close X-Plane.
+2. Move any previous CMB WXR folder out of `Resources/plugins/`.
+3. Extract `CMB_CL650_WXR` into `Resources/plugins/`. The folder should directly contain `64/`, `assets/` and `targets.txt`.
+4. Start X-Plane and check Plugin Admin for **CMB CL650 WXR v1.0.0_RC4**.
+
+**Linux requirements:** glibc 2.38+ and libstdc++ with `GLIBCXX_3.4.26`.
+
+The plugin window is under **Plugins → CMB CL650 WXR v1.0.0_RC4 → Weather radar**.
+
+## Quick start in the cockpit
+
+<img src="images/fig1-pfd-radar-menu.png" alt="PFD radar menu" width="260" align="right">
+
+1. **Choose the overlay.** Power the avionics and show a navigation map. Press **TR/WX** on the DCP (for the PFD) or on the CCP (for the MFD). Pick **WX** for radar or **WX+LX** to add lightning. **TR** is the aircraft's terrain overlay.
+2. **Choose the product.** Press **RDR MENU** on the DCP, then use **MENU ADV**, **DATA** and **PUSH SELECT**. Start with **AUTOMATIC**, **WX** and **NORM** gain.
+3. **Set range** with the RANGE knob for that display.
+4. **Check both sides.** In MANUAL, **PUSH AUTO TILT** on either DCP restores AUTO on both sides.
+
+The PFD radar menu closes after 20 seconds without input.
+
+*Figure 1: the PFD radar menu showing AUTOMATIC, WX, GCS, −5.5° tilt and NORM gain.*
+
+<br clear="right">
+
+### Clear-weather display test
+
+With a WX overlay visible, select **CONTROL → TEST**. Six filled range bands appear, from the inside out: green, yellow, red, magenta, alternating red/magenta, and yellow. Returning to AUTOMATIC or MANUAL starts a fresh weather acquisition.
+
+## Antenna sweep and tilt
+
+![Plan view of the 120° sector and profile view of the 7.5° beam](images/antenna-sweep-and-tilt.png)
+
+- The antenna sweeps a **120° sector** (±60°). One pass takes 4 seconds, a round trip 8 seconds.
+- The modelled beam is **7.5°** wide in total.
+- A cyan mark on the display tracks antenna azimuth.
+
+**AUTO** alternates a lower and an upper beam. The tilt shown in the cockpit is the mean of the two beam centres, rounded to 0.5°.
+
+| Height AGL      | Lower beam | Upper beam | Cockpit tilt |
+|-----------------|-----------:|-----------:|-------------:|
+| At ground level |      +3.0° |      +8.0° |        +5.5° |
+| 10,000 ft       |      −1.5° |      +3.5° |        +1.0° |
+| 35,000 ft       |     −12.0° |      +0.6° |        −5.5° |
+
+The lower beam drops 1° per 670 m (about 2,200 ft) of height, down to −12°. The upper beam sits 5° above it, with a floor of +0.6°. This schedule is the plugin's own approximation.
+
+**MANUAL:** the TILT rotary commands ±15° in 0.5° steps, relative to the modelled flight path. Adjusting tilt while in AUTO switches to MANUAL.
+
+## How returns are modelled
+
+The plugin uses two X-Plane precipitation sources:
+
+- **RADR columns** – position, cloud base and top, and a unitless intensity. The plugin estimates how much of the beam intersects each column.
+- **Point weather** – queries at specific positions and altitudes near the scan, from 0.65 NM out to the smaller of 38 NM or the display range. This fills gaps between columns and below reported cloud bases.
+
+Calibration for RADR columns at normal gain:
+
+| Colour | RADR ratio *r*      | Modelled reflectivity |
+|--------|---------------------|-----------------------|
+| Grey   | 0 < r < 0.050       | Below 20 dBZ          |
+| Green  | 0.050 ≤ r < 0.345   | 20 to below 30 dBZ    |
+| Yellow | 0.345 ≤ r ≤ 0.630   | 30 to 40 dBZ          |
+| Red    | r > 0.630           | Above 40 dBZ          |
+
+For each sweep the plugin estimates beam filling and range response, applies gain and path loss, and rebuilds the return from nearby observations. Only the part of the sector the beam has reached is updated.
+
+> **Rain on the windshield but nothing on the radar?** That can be correct. The beam may pass over shallow rain, samples may be sparse, or the return may be below 20 dBZ. Fog and low visibility do not produce echoes.
+
+## Diagnostic window
+
+Select the cockpit display, enable **Match display range**, and switch between **X-Plane precipitation** (the inputs) and **Radar returns** (the acquired image).
+
+![Diagnostic window showing the precipitation plan view and vertical profile](images/fig2-precipitation-view.png)
+
+*Figure 2: MFD 2 at 100 NM. The plan view holds 428 wet columns; the profile follows the antenna at −1.4°.*
+
+Reading the example:
+
+- The selected return at 35.1 NM has RADR 0.183. It goes from 24.5 to 17.6 modelled dBZ after processing, so it ends up below the 20 dBZ cockpit threshold.
+- The header shows the AUTO tilt (−5.4°); this pass is using the lower beam at −11.4°.
+- **Vertical ×1.9** exaggerates the cone. Use **1:1** for equal scales, or **Lock bearing** to follow one direction across sweeps.
+- Altitudes are in feet MSL.
+
+Changing the diagnostic layer or its range does not command the cockpit radar.
+
+## Wet turbulence and PAC
+
+![Diagnostic window showing the turbulence layer with hollow dry-sample probes](images/fig3-turbulence-view.png)
+
+*Figure 3: the diagnostic layer set to X-Plane turbulence while the cockpit product is WX. Hollow probes are dry samples.*
+
+**Wet turbulence (magenta)**
+
+- **WX+TURB** paints magenta over rain echoes within 40 NM where a wet in-beam sample reaches a turbulence ratio of 0.35.
+- Probes are spaced at 1 NM. Both sites in a linked pair must be in the sampled beam and within 2,000 ft vertically.
+- **TURB** hides ordinary rain.
+
+**PAC alert arc (yellow, at the compass rim)**
+
+- Active in AUTO with WX or WX+TURB and NORM gain, within 80 NM.
+- Marks a bearing where rain has used up the model's path compensation.
+- Clears once the beams revisit that bearing and regain compensation.
+- The model allows up to 12 dB of compensation and a 24 dB penetration budget. The status text "PAC · compensating" on its own does not mean an arc is shown.
+
+## Lightning
+
+Select **WX+LX** on a PFD or MFD to overlay white bolts on the radar product. The **LX** tab in the plugin window shows clouds and flashes around the aircraft.
+
+![Lightning map tab with flash symbols and selected cloud sample](images/fig4-lightning-map.png)
+
+*Figure 4: at 100 NM the map counts 15 simulated flashes and draws 3 symbols; 286 flashes are active within 200 NM.*
+
+- Flashes are modelled through the full 360° out to 200 NM, so bolts can appear behind the aircraft or outside painted rain.
+- Ranges: 25, 50, 100 and 200 NM.
+- Each event keeps its position for 60 seconds. Overlapping bolts are grouped into one symbol, which is why "flashes" and "symbols shown" differ. Zoom in to separate them.
+
+**Flash-rate model**
+
+1. Find candidate cloud: a RADR column overlapping an SDK cloud layer with cloud type above 2.8 (up to 3.0).
+2. Estimate the mixed-phase core volume at or above 35 modelled dBZ, between roughly −5 and −40 °C.
+3. Generate events, weighted by core volume, and place them near supporting samples.
+
+```
+Flashes/min = 0.0402 × V35      (V35 in km³)
+```
+
+For example, 250 km³ gives about 10 flashes/min. The rate is smoothed over about 8 seconds and capped at 120 flashes/min per storm. The relation comes from Carey et al. (2019). The plugin does not read X-Plane's rendered flashes.
+
+## Testing and bug reports
+
+For a repeatable comparison, keep the same airport, time, weather preset, display, range, control mode and gain.
+
+| Check            | What to do |
+|------------------|------------|
+| Sweep and zoom   | Change range after a full sweep and check echo positions. Leave and reopen the MFD map; the overlay should resume at the confirmed scale. |
+| Rain below cloud | Same precipitation at two cloud-base heights. Compare RADR, SDK samples and the Radar returns layer on a fixed bearing. |
+| Taxi turn / PAC  | Turn slowly with WX active. Look for spokes in newly swept sectors and follow any PAC arc. |
+| Lightning overlap| In convective weather, compare 50 and 100 NM on the LX tab and note counts and symbols. |
+
+**When reporting an issue, attach:**
+
+- `Output/CMB_CL650_WXR.log` (and `Output/CMB_CL650_WXR.previous.log` if the event crosses a 2 MiB rotation)
+- Software versions, a screenshot and the expected result
+- X-Plane's `Log.txt` for load failures
+
+Logging is on by default. Useful log tags: `DISPLAY`, `PERF`, `RADAR_STATUS`, `RADR_SAMPLE`, `SDK_SAMPLE`, `XP_TURB`, `TURB_SITE`, `MAGENTA`, `LX_CELL`.
+
+**Performance (v0.9.0 reference, Linux host test):** four overlays averaged 0.43 ms/frame to submit. The scan worker used 1.51 ms per simulated second for one radar configuration and 7.37 ms for four.
+
+## Release notes
+
+**RC4 – ROSE range and CHART transitions**
+- PFD ROSE: the single labelled ring is half the selected range (25 NM range → 12.5 NM ring).
+- MFD CHART: opening a chart hides returns, sweep, lightning and radar labels on that MFD; they come back when you return to the map.
+
+**RC3 – Adaptive turbulence probes**
+- From a detection, probes step north, east, south and west at 1 NM to trace the magenta boundary.
+- Both sides share at most one turbulence query per 0.40 s. Samples stay usable for up to 26 s.
+
+**RC2 – Cockpit annunciations and controls**
+- WX/LX legend on MFD2 now matches the native cyan of MFD1.
+- RDR MENU times out 20 seconds after the last interaction, independently per side.
+
+**RC1 – Connected wet turbulence**
+- Introduced solid magenta in the diagnostic plan for wet samples at or above 0.35.
+
+## Scope and limitations
+
+Not modelled: MAP ground mapping, predictive windshear, the full aircraft fault system, and a live RF strike feed.
+
+Colour thresholds, sub-cloud point calibration, flash lifetime, grouping and the AUTO tilt schedule are specific to this software release. This plugin is for desktop simulation only.
+
+## References
+
+1. Rockwell Collins, *RTA-4218 MultiScan Weather Radar Operator's Guide*, 2nd ed., 2018
+2. Rockwell Collins, *Challenger 605/650 Pro Line 21 Advanced Avionics System Operator's Guide*, 2015
+3. B.F. Goodrich, *Stormscope Series II WX-1000 Pilot's Guide*
+4. Laminar Research, X-Plane weather radar data (RADR) and weather SDK
+5. ITU-R Recommendation P.838-3, rain attenuation model, 2005
+6. Carey et al. (2019), *Atmosphere* 10, 796 – doi:10.3390/atmos10120796
+7. Schultz, Petersen & Carey (2009), *J. Appl. Meteor. Climatol.* 48 – doi:10.1175/2009JAMC2237.1
+
+Page-level citations are in the [Technical Guide](docs/CMB_CL650_WXR_v1.0.0_RC4_Technical_Guide.pdf).
