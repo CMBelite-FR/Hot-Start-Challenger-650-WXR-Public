@@ -6,9 +6,9 @@ Changes since **v1.0.0 RC4**, the previous public release.
 
 ### Cockpit displays and controls
 
-- Click either pilot's PFD or MFD to see radar echoes, lightning and status text on its native Hot Start popup inside X-Plane. Returns follow the range rings when a window moves or resizes. Each popup uses its own display's return data and pixel dimensions, including when both PFDs and an MFD are open together.
+- **Radar returns in PFD and MFD popups (experimental).** Click either pilot's PFD or MFD to open its native Hot Start popup inside X-Plane. Radar echoes follow the range rings as you move or resize the window. The popup also shows lightning and status text. Each popup uses its own display's return data and pixel dimensions, including when both PFDs and an MFD are open together.
 - Moving the cockpit view no longer projects duplicate returns or lightning onto the panel. Popup mode, tilt and gain text scale with the window and keep a margin at its right edge. On each 3D MFD, active WX/LX lettering follows the local cyan status text and display brightness.
-- The compact PFD **RDR MENU** opens in TR, WX and WX+LX, including with radar control in STANDBY. The menu background, labels and selection marks render together on the popup. Each detent of the 3D control knobs advances one step through CONTROL or MODE.
+- Reduced the size of the PFD **RDR MENU** window so more of the navigation map stays visible. The menu opens in TR, WX and WX+LX, including with radar control in STANDBY. The menu background, labels and selection marks render together on the popup. Each detent of the 3D control knobs advances one step through CONTROL or MODE.
 - The plugin restores control, product, gain and tilt for each side when an airframe reloads. A new airframe starts in STANDBY. STANDBY also hides lightning on the cockpit and popup maps when WX+LX is selected.
 
 ### Weather returns
