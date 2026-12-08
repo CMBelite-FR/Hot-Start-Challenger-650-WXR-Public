@@ -1,0 +1,50 @@
+# CMB CL650 WXR changelog
+
+## v1.1.0 · 8 December 2026
+
+Changes since **v1.0.0 RC4**, the previous public release.
+
+### Cockpit displays and controls
+
+- Click either pilot's PFD or MFD to see radar echoes, lightning and status text on its native Hot Start popup inside X-Plane. Returns follow the range rings when a window moves or resizes. Each popup uses its own display's return data and pixel dimensions, including when both PFDs and an MFD are open together.
+- Moving the cockpit view no longer projects duplicate returns or lightning onto the panel. Popup mode, tilt and gain text scale with the window and keep a margin at its right edge. On each 3D MFD, active WX/LX lettering follows the local cyan status text and display brightness.
+- The compact PFD **RDR MENU** opens in TR, WX and WX+LX, including with radar control in STANDBY. The menu background, labels and selection marks render together on the popup. Each detent of the 3D control knobs advances one step through CONTROL or MODE.
+- The plugin restores control, product, gain and tilt for each side when an airframe reloads. A new airframe starts in STANDBY. STANDBY also hides lightning on the cockpit and popup maps when WX+LX is selected.
+
+### Weather returns
+
+- In AUTO, WX and WX+TURB with pilot gain at NORM apply a simulated cold-weather receiver gain. Aircraft static air temperature (SAT) gives 0 dB at and above 0 °C, +5 dB at −20 °C and +10 dB at and below −40 °C. Gain varies linearly between these points. Manual operation, a pilot-selected gain and missing SAT each give zero thermal contribution.
+- Ground clutter suppression (GCS) acts on terrain. Low-altitude precipitation and wet-turbulence samples keep their weather signal. Beam coverage, distance, intervening rain, path attenuation compensation (PAC) and receiver gain determine how a precipitation return is displayed.
+- The source weather and the acquired return can occupy different colour bands. During a simulator flight, the MFD 2 upper pass at +53.7° and 79.4 NM acquired a 39.3 dBZ source at 35.7 dBZ before temperature gain. At −40 °C the additional 10.0 dB gave 45.7 dBZ and a red display pixel.
+
+### Weather radar window and replay
+
+- **Reflectivity** combines a plan view and an altitude profile along a selected bearing. Both plots share a colour legend and configurable contours, including 2.5 dBZ intervals and custom decimal levels. Shaded columns span their reported base and top. Separate wet and dry SDK points show where X-Plane was sampled at a specific altitude.
+- **Attenuation** plots the selected display's acquired sweep in plan and profile. Switch between net path loss, distance loss, rain before PAC and PAC credit. Select a gate to inspect source strength, beam weight, range correction, rain, PAC, pilot gain, temperature gain, acquired dBZ and final pixel colour.
+- Freeze a numbered sweep and step through the eight most recently recorded passes for the selected display while the cockpit radar continues scanning. A held sweep keeps its settings and gate values. The profile draws the recorded upper and lower beam edges when successive AUTO passes are available. MANUAL has one envelope.
+- **Overview** shows aircraft SAT and effective temperature gain. Native and offline browser replay can read the bundled reference flight or a recorded WXR log. New records include altitude samples, loss components, illuminated beam bounds, sweep identity and pre/post-temperature values. Older logs retain the fields recorded by their original version.
+- The diagnostics reuse the weather query budget and scan worker. Plan textures and contours are cached. Live attenuation history is collected while inspecting the selected display.
+
+## Changes in v1.0.0 RC4
+
+- **PFD ROSE range.** When ROSE shows only its half-range ring, the overlay uses that reading to recover the full PFD scale. A ring marked 12.5 NM corresponds to a 25 NM display range. Set the MFD to a different range, zoom the PFD in and out, then switch between ROSE and PPOS to check that each display follows its own range.
+- **MFD CHART.** Press CHART on either CCP to hide that MFD’s radar overlay, including returns, sweep, lightning and radar labels. The chart and aircraft symbol stay visible. Return to the navigation map with WX still selected to see the overlay again. Repeat on the other MFD to check each side independently.
+
+## Changes in v1.0.0 RC3
+
+- **Wet turbulence boundary.** After a wet turbulent sample (precipitation above zero and turbulence at least 0.35), the plugin checks neighbouring positions in **1 NM steps at the same altitude**. Wet turbulent neighbours can extend the search. Dry or calmer samples constrain the magenta area on the cockpit radar and in the plugin window.
+- **Which samples can join.** Both observations must lie inside the sampled radar beam at their respective positions. Each neighbouring pair may differ in altitude by up to **2,000 ft (609.6 m), inclusive**. Contour probes are spaced **1 NM horizontally**. Coarse observations can still join across **up to 5 NM horizontally** when they meet the same beam and altitude criteria.
+- **Progressive updates.** Boundary checks and discovery share at most one turbulence weather query per 0.40 seconds across both sides. The contour develops over successive samples and sweeps. One nautical mile is the probe spacing, and coverage depends on the available observations.
+- **Cockpit check.** In AUTO, the MFD retains echoes from both swept passes while the X-Plane turbulence plan and reference profile show the selected side’s current pass. For a direct comparison, use MAN and WX+TURB with the same tilt and range, and wait for the antenna to revisit a precipitation echo within 40 NM. In `Output/CMB_CL650_WXR.log`, `TURB_SITE source=contour` identifies a 1 NM neighbour and `source=discovery` identifies a search sample. The session header identifies this RC3 revision with `neighbour_limit_ft=2000`.
+
+## Changes in v1.0.0 RC2
+
+- **MFD2 WX/LX colour.** The selected WX and LX labels on MFD2 use MFD1’s native cyan as their colour reference. Check the two legends with the display brightness matched.
+- **RDR MENU timeout.** Each PFD closes its radar menu after 20 seconds of inactivity. Navigating or selecting a menu item on that side restarts its timer. Pressing RDR MENU again closes it immediately. Closing the menu leaves the current radar settings and sweep in effect.
+
+## Changes introduced in v1.0.0 RC1 (since v0.9.0)
+
+- **Wet turbulence zones.** In the plugin window, observations with precipitation above zero and turbulence of at least 0.35 appear in solid magenta. RC1 introduced a rule to join neighbouring observations up to **5 NM apart horizontally** and **450 m apart vertically**, including both limits. Three mutually close observations fill the triangle between them. Larger groups connect neighbour by neighbour, so a zone can span more than 5 NM end to end.
+- **Cockpit returns.** In v0.9.0, WX+TURB could show magenta only over red echoes. RC1 can overlay wet turbulence on **green, yellow or red** precipitation echoes acquired by the sweep, within **40 NM**.
+- **PAC diagnostics.** In `Output/CMB_CL650_WXR.log`, `RADAR_STATUS` reports PAC as off, enabled or alert for each display, together with the reason and the number of visible arc pixels. This distinguishes an enabled PAC with no arc from an active attenuation alert.
+- **Turbulence diagnostics.** `XP_TURB` now records every valid section probe, up from one in four. The new `TURB_SITE` entries record cockpit probe position, altitude, precipitation, turbulence intensity, wet/dry/invalid classification and threshold result. `RADAR_STATUS` also reports the number of magenta pixels in the visible frame.

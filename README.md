@@ -1,16 +1,22 @@
-# CMB CL650 WXR
+# CMB CL650 WXR v1.1.0
 
-Weather radar and lightning plugin for the **Hot Start Challenger 650** in **X-Plane 12**.
+An unofficial weather radar and lightning plugin for the **Hot Start Challenger 650 in X-Plane 12**, for Windows and Linux x86-64. Zink operation is confirmed with X-Plane 12.4.5.
 
-**Version:** v1.0.0 RC4 ([release candidate](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/releases)) · **Platforms:** Windows and Linux x86-64
+[Download the Windows and Linux plugin](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.1.0/downloads/CMB_CL650_WXR_v1.1.0.zip) · [Technical guide (PDF)](docs/CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf) · [Changelog](CHANGELOG.md)
 
 ![Cockpit radar at 100 NM over south Florida](images/cover-radar-south-florida.png)
 
 *At 100 NM over south Florida: green, yellow and red mark precipitation returns. Magenta inside the nearest red echo marks simulated wet turbulence.*
 
-📄 **Full documentation:** [Technical Guide (PDF, 14 pages)](docs/CMB_CL650_WXR_v1.0.0_RC4_Technical_Guide.pdf)
+## New in v1.1.0
 
----
+Changes since v1.0.0 RC4 include:
+
+- **Cockpit and native popups.** Click a cockpit PFD or MFD to open its native in-simulator window. Echoes, lightning and status text stay aligned when you drag or resize it. Each popup uses its own display data and pixel size. Panning the camera no longer leaves a duplicate overlay. Active WX/LX lettering follows the local cyan on each 3D MFD.
+- **RDR MENU and airframe state.** The compact PFD menu also opens in TR and STANDBY. The 3D knobs advance one step per detent. Each airframe restores its control, product, tilt and gain. A new airframe starts in STANDBY, which hides cockpit and popup lightning.
+- **Weather processing.** GCS suppresses simulated terrain clutter and preserves precipitation and wet-turbulence samples. In AUTO with WX or WX+TURB and NORM gain, aircraft SAT adds up to 10 dB to received weather. The model interpolates from 0 dB at 0 °C to +10 dB at −40 °C. Overview shows the applied gain.
+- **Reflectivity and attenuation.** Inspect the source weather from above and in an altitude section along the same bearing. Set fractional contour levels and compare the estimated column with wet and dry SDK samples. Inspect an acquired gate to see beam weighting, distance loss, rain, PAC, temperature gain and the colour that reached the display.
+- **Numbered sweep history and replay.** Freeze one of the last eight live passes recorded for the selected display. Step between passes and compare upper and lower beam edges as the cockpit continues scanning. A bundled flight and local WXR logs can also be inspected in the plugin or the offline browser replay.
 
 ## Contents
 
@@ -41,14 +47,14 @@ Weather radar and lightning plugin for the **Hot Start Challenger 650** in **X-P
 
 ## Installation
 
-1. Close X-Plane.
+1. Download the installable ZIP linked above, then close X-Plane.
 2. Move any previous CMB WXR folder out of `Resources/plugins/`.
 3. Extract `CMB_CL650_WXR` into `Resources/plugins/`. The folder should directly contain `64/`, `assets/` and `targets.txt`.
-4. Start X-Plane and check Plugin Admin for **CMB CL650 WXR v1.0.0_RC4**.
+4. Start X-Plane and check Plugin Admin for **CMB CL650 WXR v1.1.0**.
 
-**Linux requirements:** glibc 2.38+ and libstdc++ with `GLIBCXX_3.4.26`.
+The Linux build requires glibc 2.38 or newer and includes its C++ runtime.
 
-The plugin window is under **Plugins → CMB CL650 WXR v1.0.0_RC4 → Weather radar**.
+The plugin window is under **Plugins → CMB CL650 WXR v1.1.0 → Weather radar**.
 
 ## Quick start in the cockpit
 
@@ -110,6 +116,14 @@ For each sweep the plugin estimates beam filling and range response, applies gai
 > **Rain on the windshield but nothing on the radar?** That can be correct. The beam may pass over shallow rain, samples may be sparse, or the return may be below 20 dBZ. Fog and low visibility do not produce echoes.
 
 ## Diagnostic window
+
+### Inspect an echo in flight
+
+Open **Attenuation**, select the cockpit display and enable **Match display range**. Select **Freeze sweep**, click an acquired gate and expand **How this gate acquired its colour**. Read the source, the received strength before temperature gain, the applied gain, the acquired dBZ and the final pixel. The colour key for **Net path loss** is in dB. The cockpit precipitation bands are in dBZ.
+
+On MFD 2, the simulator flight at +53.7° and 79.4 NM gave a 39.3 dBZ source and 35.7 dBZ before temperature gain. Sweep 168 recorded −40.0 °C SAT. An additional 10.0 dB produced 45.7 dBZ and a red display pixel. The threshold is strictly above 40 dBZ. Unilluminated cells and weaker returns can still appear clear, green or yellow.
+
+With **Follow live sweep** enabled, the display advances as passes complete. A held pass preserves its acquisition settings and gates. Use **Sweep #**, **Previous** and **Next** to explore recent passes. In AUTO, the profile can show edges from successive upper and lower passes. In MANUAL, it shows the selected beam. Recorded gates from older logs show the fields available at capture time.
 
 Select the cockpit display, enable **Match display range**, and switch between **X-Plane precipitation** (the inputs) and **Radar returns** (the acquired image).
 
@@ -192,20 +206,7 @@ Logging is on by default. Useful log tags: `DISPLAY`, `PERF`, `RADAR_STATUS`, `R
 
 ## Release notes
 
-**RC4 – ROSE range and CHART transitions**
-- PFD ROSE: the single labelled ring is half the selected range (25 NM range → 12.5 NM ring).
-- MFD CHART: opening a chart hides returns, sweep, lightning and radar labels on that MFD; they come back when you return to the map.
-
-**RC3 – Adaptive turbulence probes**
-- From a detection, probes step north, east, south and west at 1 NM to trace the magenta boundary.
-- Both sides share at most one turbulence query per 0.40 s. Samples stay usable for up to 26 s.
-
-**RC2 – Cockpit annunciations and controls**
-- WX/LX legend on MFD2 now matches the native cyan of MFD1.
-- RDR MENU times out 20 seconds after the last interaction, independently per side.
-
-**RC1 – Connected wet turbulence**
-- Introduced solid magenta in the diagnostic plan for wet samples at or above 0.35.
+The [v1.1.0 changelog](CHANGELOG.md) covers the changes since the public v1.0.0 RC4 build.
 
 ## Scope and limitations
 
@@ -223,4 +224,4 @@ Colour thresholds, sub-cloud point calibration, flash lifetime, grouping and the
 6. Carey et al. (2019), *Atmosphere* 10, 796 – doi:10.3390/atmos10120796
 7. Schultz, Petersen & Carey (2009), *J. Appl. Meteor. Climatol.* 48 – doi:10.1175/2009JAMC2237.1
 
-Page-level citations are in the [Technical Guide](docs/CMB_CL650_WXR_v1.0.0_RC4_Technical_Guide.pdf).
+Page-level citations are in the [Technical Guide](docs/CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf).
