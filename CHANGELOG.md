@@ -1,5 +1,17 @@
 # CMB CL650 WXR changelog
 
+## v1.1.1 · 9 December 2026
+
+Changes since **v1.1.0**.
+
+- **RDR MENU and PRESET NAV.** Turning MENU ADV or DATA while the radar menu is open now edits that pilot’s radar menu. The selected PRESET NAV field, source (SRC), course (CRS) and frequency (FREQ) keep their values. Closing the menu with ESC, pressing RDR MENU again or letting the 20-second timer expire returns the knobs to the aircraft.
+- **Captain and first officer.** Each DCP routes its own controls. In an open DCP popup, left-click RDR MENU and use the knobs immediately. When the menu was opened in 3D, the plugin can recognise the corresponding popup from the visible DCP number. An optional two-click locator is available for each side under Plugins.
+- **Assignable encoders.** Each side now has four X-Plane commands for MENU ADV and DATA, one per direction. They follow the open radar menu and return to the native DCP when it closes.
+- **SkunkCrafts Updater 4.0.** The official channel delivers Windows and Linux binaries, supporting files and the technical guide from the public main branch. Select CMB CL650 WXR and open Changelog to read the release notes. Users on v1.1.0 can add the small configuration file to their existing installation.
+- **Replay.** The public release uses the compiled player inside X-Plane. In Reflectivity or Attenuation, choose Log replay to inspect the current flight or open a saved WXR log from your computer.
+
+**DCP test coverage.** In-simulator testing of the DCP fix covered only DCP 1 and DCP 2 in the 3D cockpit and their standalone 2D popups inside X-Plane.
+
 ## v1.1.0 · 8 December 2026
 
 Changes since **v1.0.0 RC4**, the previous public release.

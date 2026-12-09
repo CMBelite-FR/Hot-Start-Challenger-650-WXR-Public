@@ -1,14 +1,26 @@
-# CMB CL650 WXR v1.1.0
+# CMB CL650 WXR v1.1.1
 
 An unofficial weather radar and lightning plugin for the **Hot Start Challenger 650 in X-Plane 12**, for Windows and Linux x86-64. Zink operation is confirmed with X-Plane 12.4.5.
 
-[Download the Windows and Linux plugin](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.1.0/downloads/CMB_CL650_WXR_v1.1.0.zip) · [Technical guide (PDF)](docs/CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf) · [Changelog](CHANGELOG.md)
+[Download the Windows and Linux plugin](https://raw.githubusercontent.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/V1.1.1/downloads/CMB_CL650_WXR_v1.1.1.zip) · [Technical guide (PDF)](docs/CMB_CL650_WXR_v1.1.1_Technical_Guide.pdf) · [Changelog](CHANGELOG.md)
 
 ![Cockpit radar at 100 NM over south Florida](images/cover-radar-south-florida.png)
 
 *At 100 NM over south Florida: green, yellow and red mark precipitation returns. Magenta inside the nearest red echo marks simulated wet turbulence.*
 
-## New in v1.1.0
+## New in v1.1.1
+
+Open **RDR MENU** on the captain’s or first officer’s DCP. **MENU ADV** moves between radar fields and **DATA** changes the selected value. You can adjust the radar while PRESET NAV keeps its selected field, source, course and frequency. Press **ESC** or **RDR MENU** again to return the knobs to the aircraft. The menu also closes after 20 seconds of inactivity.
+
+The cockpit and standalone popup on each side control the same radar menu. In the popup, left-click **RDR MENU** and use the knobs directly. If you opened the menu from the cockpit, the plugin can recognise the popup when its DCP number is visible. The Plugins menu also offers **Locate 2D DCP 1 knob** and **Locate 2D DCP 2 knob**. Select the matching side, then click the centre of **RDR MENU** followed by the centre of **PUSH SELECT**.
+
+**DCP test coverage.** In-simulator testing of the DCP fix covered only DCP 1 and DCP 2 in the 3D cockpit and their standalone 2D popups inside X-Plane.
+
+**Replay.** In Reflectivity or Attenuation, select **Log replay**. Select **Current flight log**, or enter the path to a saved WXR log and choose **Open log**. Flight recordings stay on your computer.
+
+**Official updates.** SkunkCrafts Updater 4.0 can check, update or repair this plugin. The add-on’s **Changelog** tab shows the release notes.
+
+## Highlights from v1.1.0
 
 Changes since v1.0.0 RC4 include:
 
@@ -16,7 +28,7 @@ Changes since v1.0.0 RC4 include:
 - **RDR MENU and airframe state.** The compact PFD menu also opens in TR and STANDBY. The 3D knobs advance one step per detent. Each airframe restores its control, product, tilt and gain. A new airframe starts in STANDBY, which hides cockpit and popup lightning.
 - **Weather processing.** GCS suppresses simulated terrain clutter and preserves precipitation and wet-turbulence samples. In AUTO with WX or WX+TURB and NORM gain, aircraft SAT adds up to 10 dB to received weather. The model interpolates from 0 dB at 0 °C to +10 dB at −40 °C. Overview shows the applied gain.
 - **Reflectivity and attenuation.** Inspect the source weather from above and in an altitude section along the same bearing. Set fractional contour levels and compare the estimated column with wet and dry SDK samples. Inspect an acquired gate to see beam weighting, distance loss, rain, PAC, temperature gain and the colour that reached the display.
-- **Numbered sweep history and replay.** Freeze one of the last eight live passes recorded for the selected display. Step between passes and compare upper and lower beam edges as the cockpit continues scanning. A bundled flight and local WXR logs can also be inspected in the plugin or the offline browser replay.
+- **Numbered sweep history and replay.** Freeze one of the last eight live passes recorded for the selected display. Step between passes and compare upper and lower beam edges as the cockpit continues scanning. Open Log replay in the plugin to inspect your recorded flights.
 
 ## Contents
 
@@ -50,11 +62,17 @@ Changes since v1.0.0 RC4 include:
 1. Download the installable ZIP linked above, then close X-Plane.
 2. Move any previous CMB WXR folder out of `Resources/plugins/`.
 3. Extract `CMB_CL650_WXR` into `Resources/plugins/`. The folder should directly contain `64/`, `assets/` and `targets.txt`.
-4. Start X-Plane and check Plugin Admin for **CMB CL650 WXR v1.1.0**.
+4. Start X-Plane and check Plugin Admin for **CMB CL650 WXR v1.1.1**.
 
 The Linux build requires glibc 2.38 or newer and includes its C++ runtime.
 
-The plugin window is under **Plugins → CMB CL650 WXR v1.1.0 → Weather radar**.
+The plugin window is under **Plugins → CMB CL650 WXR v1.1.1 → Weather radar**.
+
+### Updates with SkunkCrafts Updater 4.0
+
+- **New installation.** Extract the official ZIP into `X-Plane 12/Resources/plugins/`. The configuration is included in `CMB_CL650_WXR/`.
+- **Already on v1.1.0.** Save [skunkcrafts_updater.cfg](https://raw.githubusercontent.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/V1.1.1/downloads/skunkcrafts_updater.cfg) directly in your existing `Resources/plugins/CMB_CL650_WXR/` folder, next to `targets.txt`. This small file identifies your installed version as 1.1.0 for the first check.
+- **Update.** Open [SkunkCrafts Updater 4.0](https://updater.skunkcrafts.com/), select your X-Plane installation, and click **Check for new addons**. Select **CMB CL650 WXR**, check for updates, then choose **Update / repair**. Open **Changelog** in the add-on details to read what changed. The official feed follows the public `main` branch.
 
 ## Quick start in the cockpit
 
@@ -206,7 +224,7 @@ Logging is on by default. Useful log tags: `DISPLAY`, `PERF`, `RADAR_STATUS`, `R
 
 ## Release notes
 
-The [v1.1.0 changelog](CHANGELOG.md) covers the changes since the public v1.0.0 RC4 build.
+The [v1.1.1 changelog](CHANGELOG.md) lists the changes since v1.1.0 and identifies the DCP controls tested in X-Plane.
 
 ## Scope and limitations
 
@@ -224,4 +242,4 @@ Colour thresholds, sub-cloud point calibration, flash lifetime, grouping and the
 6. Carey et al. (2019), *Atmosphere* 10, 796 – doi:10.3390/atmos10120796
 7. Schultz, Petersen & Carey (2009), *J. Appl. Meteor. Climatol.* 48 – doi:10.1175/2009JAMC2237.1
 
-Page-level citations are in the [Technical Guide](docs/CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf).
+Page-level citations are in the [Technical Guide](docs/CMB_CL650_WXR_v1.1.1_Technical_Guide.pdf).

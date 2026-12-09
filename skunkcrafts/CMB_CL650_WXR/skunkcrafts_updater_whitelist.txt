@@ -1,0 +1,17 @@
+64/lin.xpl|4058023727
+64/win.xpl|675965218
+CHANGELOG.md|2227010628
+CMB_CL650_WXR_v1.1.1_Technical_Guide.pdf|2348200374
+README.md|4029044216
+assets/DejaVuSans-Bold.ttf|493020773
+assets/DejaVuSans.ttf|1628709814
+assets/FONT_LICENSE.txt|1131139389
+changelog.txt|2567223557
+licenses/Apache-2.0.txt|2263004340
+licenses/Dear_ImGui.txt|2094259655
+licenses/LLVM_libcxx.txt|134768293
+licenses/LLVM_libcxxabi.txt|870976492
+licenses/MinGW_runtime.txt|3545366554
+licenses/Open_Sans.txt|4017736350
+readme.txt|709789489
+targets.txt|-1

@@ -1,0 +1,10 @@
+1.1.1
+- RDR MENU now takes MENU ADV and DATA on its own DCP. PRESET NAV keeps the selected field, SRC, CRS and FREQ.
+- ESC, another press of RDR MENU or 20 seconds of inactivity returns the knobs to the native DCP.
+- Use the knobs after opening RDR MENU in the standalone popup. Each DCP also has a manual locator and four assignable encoder commands.
+- Official Windows and Linux releases now update through SkunkCrafts Updater 4.0. Open the Changelog tab for release notes.
+- The built-in replay opens your current or saved WXR log in Reflectivity or Attenuation. Flight recordings stay on your computer.
+- DCP test coverage: only DCP 1 and DCP 2 in the 3D cockpit and their standalone 2D popups inside X-Plane were tested in the simulator.
+
+1.1.0
+- Added experimental radar returns on the native PFD and MFD popups, a smaller PFD radar menu, airframe radar settings, and reflectivity and attenuation diagnostics with sweep history.

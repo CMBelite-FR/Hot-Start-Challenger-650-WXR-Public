@@ -1,0 +1,5 @@
+# Panel texture centre x/y, outer radius, and fallback range in NM.
+MFD_L 2275 2190 410 25
+PFD_L 785 2560 420 25
+MFD_R 780 155 415 25
+PFD_R 2260 545 410 25
