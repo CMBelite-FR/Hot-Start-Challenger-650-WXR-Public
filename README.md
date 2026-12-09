@@ -1,8 +1,10 @@
-# CMB CL650 WXR v1.1.0
+# CMB CL650 WXR v1.1.1 RC1
 
 An unofficial weather radar and lightning plugin for the **Hot Start Challenger 650 in X-Plane 12**, for Windows and Linux x86-64. Zink operation is confirmed with X-Plane 12.4.5.
 
-[Download the Windows and Linux plugin](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.1.0/downloads/CMB_CL650_WXR_v1.1.0.zip) · [Technical guide (PDF)](docs/CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf) · [Changelog](CHANGELOG.md)
+[Download v1.1.1 RC1 for Windows and Linux](https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public/raw/refs/heads/V1.1.1_RC1/downloads/CMB_CL650_WXR_v1.1.1_RC1.zip) · [v1.1.0 technical guide (PDF)](docs/CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf) · [v1.1.0 changelog](CHANGELOG.md)
+
+This release candidate addresses the DCP knobs changing PRESET NAV while RDR MENU is open. To check it, note your preset source and course, then change a radar setting using MENU ADV and DATA. Try both the 3D cockpit and the in-simulator 2D Aft Pedestal. The preset values should stay the same until you close RDR MENU and turn a knob again.
 
 ![Cockpit radar at 100 NM over south Florida](images/cover-radar-south-florida.png)
 
@@ -50,11 +52,11 @@ Changes since v1.0.0 RC4 include:
 1. Download the installable ZIP linked above, then close X-Plane.
 2. Move any previous CMB WXR folder out of `Resources/plugins/`.
 3. Extract `CMB_CL650_WXR` into `Resources/plugins/`. The folder should directly contain `64/`, `assets/` and `targets.txt`.
-4. Start X-Plane and check Plugin Admin for **CMB CL650 WXR v1.1.0**.
+4. Start X-Plane and check that **CMB CL650 WXR** is enabled in Plugin Admin.
 
 The Linux build requires glibc 2.38 or newer and includes its C++ runtime.
 
-The plugin window is under **Plugins → CMB CL650 WXR v1.1.0 → Weather radar**.
+Open **Weather radar** from the **CMB CL650 WXR** submenu under **Plugins**.
 
 ## Quick start in the cockpit
 
