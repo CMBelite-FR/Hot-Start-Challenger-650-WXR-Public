@@ -1,3 +1,4 @@
+CMB_CL650_WXR_v1.1.1_Technical_Guide.pdf
 CMB_CL650_WXR_v1.1.0_Technical_Guide.pdf
 assets/replay/index.html
 assets/replay/replay.js

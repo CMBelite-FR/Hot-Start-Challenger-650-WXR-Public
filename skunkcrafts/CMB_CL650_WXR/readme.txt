@@ -1,13 +1,14 @@
-CMB CL650 WXR 1.1.1
-Weather radar and lightning for the Hot Start Challenger 650 in X-Plane 12.
-Unofficial plugin for Windows and Linux x86-64.
+CMB CL650 WXR 1.2.0
+Hot Start Challenger 650 | X-Plane 12 | Desktop simulation only
 
-Open RDR MENU on the desired DCP. Turn MENU ADV to select a field and
-DATA to change its value. ESC returns the knobs to the native DCP.
-In-simulator testing of the DCP fix covered only DCP 1 and DCP 2 in the 3D cockpit and their standalone 2D popups inside X-Plane.
+Close X-Plane. Move the old CMB_CL650_WXR directory outside Resources/plugins. Save any customised targets.txt. Extract the CMB_CL650_WXR folder directly into X-Plane 12/Resources/plugins/. Keep only one copy. Restore your display coordinates if needed.
 
-In Reflectivity or Attenuation, choose Log replay to inspect the current flight log or open a saved WXR log from your computer.
+Windows   CMB_CL650_WXR/64/win.xpl
+Linux     CMB_CL650_WXR/64/lin.xpl   (glibc 2.38 or newer)
 
-This is the official SkunkCrafts channel. Use Check updates,
-then Update / repair. The Changelog tab shows the release notes.
-Guide and downloads: https://github.com/CMBelite-FR/Hot-Start-Challenger-650-WXR-Public
+Load the Hot Start Challenger 650, power the avionics and select a navigation map. Select WX with TR/WX. On the same side open RDR MENU and choose AUTOMATIC, WX and NORM. Allow eight seconds for both passes. In clear weather use TEST, then return to AUTOMATIC.
+
+Open Plugins > CMB CL650 WXR v1.2.0 > Weather radar. In Overview select the correct display and Match display range. See the included technical guide for MAP, turbulence, PAC, lightning and log replay.
+
+SkunkCrafts Updater 4.0
+Close X-Plane. Select your X-Plane installation, choose Check for new addons, select CMB CL650 WXR, then Check updates and Update / repair. If you have 1.1.1, keep its existing configuration until the update completes. The updater preserves customised targets.txt coordinates.
